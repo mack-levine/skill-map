@@ -16,7 +16,7 @@ const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catc
 const isDir = p => { try { return statSync(p).isDirectory(); } catch { return false; } };
 
 // Optional personal settings (config.json in the data folder: beside this script, or ~/.claude/skill-map for a plugin install):
-// { "picks": [["When you want to...", "skill-invoke-name"], ...], "notePath": "C:/path/to/Skill Map.md" }
+// { "picks": [["When you want to...", "skill-invoke-name"], ...], "notePath": "C:/path/to/Skill Map.md", "titleColor": "light-dark(#0047ab, #5b8def)" }
 const CONFIG = readJson(join(DATA, 'config.json')) || {};
 // Optional weekly suggestion (try-this-week.json): { "invoke": "...", "why": "...", "say": "..." }
 const TRY = readJson(join(DATA, 'try-this-week.json'));
@@ -278,7 +278,7 @@ flush();
 
 const now = new Date();
 const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-const data = { updated: stamp, build: now.getTime(), home: homedir(), total: all.length, packs: new Set(all.map(s => s.pack)).size, picks, tryThis, tried: regulars.length, jobs: JOBS, skills: all };
+const data = { updated: stamp, build: now.getTime(), home: homedir(), titleColor: CONFIG.titleColor || null, total: all.length, packs: new Set(all.map(s => s.pack)).size, picks, tryThis, tried: regulars.length, jobs: JOBS, skills: all };
 
 writeFileSync(join(OUT, 'skills.json'), JSON.stringify(data, null, 1));
 
