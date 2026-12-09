@@ -1,0 +1,5 @@
+out/
+config.json
+try-this-week.json
+node_modules/
+launch/
