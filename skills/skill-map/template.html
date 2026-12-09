@@ -241,7 +241,7 @@ let cur = null;
 async function openSkill(s) {
   cur = s;
   $('vtitle').textContent = '/' + s.invoke;
-  $('vmeta').textContent = `${s.pack} · ${s.uses ? used(s.uses) : 'not tried yet'}${s.file ? ' · ' + s.file : ''}`;
+  $('vmeta').textContent = `${s.pack} · ${s.uses ? used(s.uses) : 'not tried yet'}${s.file ? ' · ' + (DATA.home && s.file.startsWith(DATA.home) ? '~' + s.file.slice(DATA.home.length) : s.file) : ''}`; // ~ keeps screenshots free of the account name
   $('vtext').value = 'Loading...';
   $('vtext').readOnly = true;
   $('vreset').hidden = true;

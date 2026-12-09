@@ -278,7 +278,7 @@ flush();
 
 const now = new Date();
 const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-const data = { updated: stamp, build: now.getTime(), total: all.length, packs: new Set(all.map(s => s.pack)).size, picks, tryThis, tried: regulars.length, jobs: JOBS, skills: all };
+const data = { updated: stamp, build: now.getTime(), home: homedir(), total: all.length, packs: new Set(all.map(s => s.pack)).size, picks, tryThis, tried: regulars.length, jobs: JOBS, skills: all };
 
 writeFileSync(join(OUT, 'skills.json'), JSON.stringify(data, null, 1));
 
