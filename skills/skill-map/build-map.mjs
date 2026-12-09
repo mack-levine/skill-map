@@ -7,17 +7,19 @@ import { homedir } from 'os';
 import { fileURLToPath } from 'url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const CLAUDE = join(homedir(), '.claude');
-const OUT = join(HERE, 'out');
+const CLAUDE = process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude'); // honors a non-default Claude profile
+// Installed as a plugin, this folder is replaced on every update, so settings and output live in ~/.claude/skill-map instead.
+const DATA = /[\\/]plugins[\\/]cache[\\/]/.test(HERE) ? join(CLAUDE, 'skill-map') : HERE;
+const OUT = join(DATA, 'out');
 
 const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
 const isDir = p => { try { return statSync(p).isDirectory(); } catch { return false; } };
 
-// Optional personal settings (config.json beside this script):
+// Optional personal settings (config.json in the data folder: beside this script, or ~/.claude/skill-map for a plugin install):
 // { "picks": [["When you want to...", "skill-invoke-name"], ...], "notePath": "C:/path/to/Skill Map.md" }
-const CONFIG = readJson(join(HERE, 'config.json')) || {};
+const CONFIG = readJson(join(DATA, 'config.json')) || {};
 // Optional weekly suggestion (try-this-week.json): { "invoke": "...", "why": "...", "say": "..." }
-const TRY = readJson(join(HERE, 'try-this-week.json'));
+const TRY = readJson(join(DATA, 'try-this-week.json'));
 
 // Minimal frontmatter reader: name + description (plain, quoted, or > / | blocks).
 function frontmatter(file) {
@@ -127,12 +129,16 @@ for (const d of skillDirs(join(CLAUDE, 'skills'))) {
   add(d, pack, null);
 }
 
-// 3b. Personal slash commands (~/.claude/commands/*.md), invoked by bare name.
-const cmdDir = join(CLAUDE, 'commands');
-if (isDir(cmdDir)) for (const f of readdirSync(cmdDir).filter(f => f.endsWith('.md'))) {
-  const name = f.slice(0, -3), file = join(cmdDir, f);
-  skills.push({ invoke: name, name, pack: 'your own commands', desc: frontmatter(file).description || '', file });
-}
+// 3b. Personal slash commands (~/.claude/commands/**/*.md). A file in a subfolder is invoked as /folder:name.
+const addCmdDir = (dir, prefix) => {
+  if (!isDir(dir)) return;
+  for (const f of readdirSync(dir)) {
+    const p = join(dir, f);
+    if (isDir(p)) addCmdDir(p, prefix + f + ':');
+    else if (f.endsWith('.md')) skills.push({ invoke: prefix + f.slice(0, -3), name: f.slice(0, -3), pack: 'your own commands', desc: frontmatter(p).description || '', file: p });
+  }
+};
+addCmdDir(join(CLAUDE, 'commands'), '');
 
 // 4. Skills synced from claude.ai (anthropic-skills:chrome-browser, :docs, :xlsx ...).
 const syncedSkills = join(CLAUDE, 'skills', 'synced');
@@ -252,7 +258,7 @@ const tryThis = TRY?.invoke && byInvoke.has(TRY.invoke) ? { why: TRY.why || '', 
 // Full skill text (11 MB in Dec 2026) goes in ~400 KB script bundles that the page loads only when a skill is opened.
 // Script files, not JSON, because a page opened from disk can load <script src> but not fetch().
 // Written to texts-new and swapped in only after the page is written, so a build that stops midway leaves the old pair working.
-const TEXTS = join(OUT, 'texts'), TEXTS_NEW = join(OUT, 'texts-new');
+const TEXTS = join(OUT, 'texts'), TEXTS_NEW = join(OUT, `texts-new-${process.pid}`); // per run, so two refreshes at once can't delete each other's bundles
 rmSync(TEXTS_NEW, { recursive: true, force: true });
 mkdirSync(TEXTS_NEW, { recursive: true });
 let bundle = {}, bundleSize = 0, bundleNo = 0;
@@ -310,3 +316,4 @@ writeFileSync(join(OUT, 'skill-map.md'), md.join('\n'));
 
 console.log(`skills=${all.length} packs=${data.packs} picks=${picks.length} tried=${regulars.length}`);
 console.log(JOBS.map(j => `${j}: ${all.filter(s => s.job === j).length}`).join('\n'));
+console.log(`map: ${join(OUT, 'skill-map.html')}`);

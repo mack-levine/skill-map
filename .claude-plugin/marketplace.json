@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "skill-map",
+  "owner": {
+    "name": "Mack Levine"
+  },
+  "metadata": {
+    "description": "Skill Map: see every Claude Code skill you have installed, grouped by job, with real use counts."
+  },
+  "plugins": [
+    {
+      "name": "skill-map",
+      "source": "./",
+      "description": "One page showing every Claude Code skill and command you have installed, grouped by job, with how many times you've actually used each one.",
+      "category": "productivity"
+    }
+  ]
+}

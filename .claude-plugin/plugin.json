@@ -1,0 +1,10 @@
+{
+  "name": "skill-map",
+  "version": "1.0.0",
+  "description": "One page showing every Claude Code skill and command you have installed, grouped by job, with how many times you've actually used each one.",
+  "author": { "name": "Mack Levine", "url": "https://github.com/mack-levine" },
+  "homepage": "https://github.com/mack-levine/skill-map",
+  "repository": "https://github.com/mack-levine/skill-map",
+  "license": "MIT",
+  "keywords": ["skills", "discovery", "usage", "catalog"]
+}

@@ -17,17 +17,29 @@ I built it after installing a pile of skill packs and realizing I had 1,128 skil
 
 ## Install
 
-Needs Node 18 or newer.
+Needs Node 18 or newer. In Claude Code, run:
 
 ```
-git clone [repo link] ~/.claude/skills/skill-map
-cd ~/.claude/skills/skill-map
-node build-map.mjs
+/plugin install skill-map --marketplace mack-levine/skill-map
 ```
 
-Then open `out/skill-map.html` in your browser. Because the folder is also a skill, you can ask Claude "which skill should I use for X?" or "update my skill map" and it will use the map.
+That one-step form needs Claude Code 2.1.275 or later. On an older version, use two steps:
 
-Run `node build-map.mjs` again after you install or remove skills.
+```
+/plugin marketplace add mack-levine/skill-map
+/plugin install skill-map@skill-map
+```
+
+Then ask Claude to "show my skill map." It builds the page and opens it. The first build reads all your session logs, so it can take several minutes. After that, ask "update my skill map" whenever you install or remove skills, or "which skill should I use for X?" and Claude answers from the map.
+
+Without the plugin system, clone the repo anywhere and run the script yourself:
+
+```
+git clone https://github.com/mack-levine/skill-map
+node skill-map/skills/skill-map/build-map.mjs
+```
+
+The last line it prints is the path to the page.
 
 ## What it reads
 
@@ -37,22 +49,22 @@ Everything stays on your computer. It reads:
 - `~/.claude/plugins/synced` and `~/.claude/skills`, for synced and personal skills
 - `~/.claude/projects/**/*.jsonl`, your session logs, to count use
 
-It writes only inside its own `out/` folder, plus the optional note path you set. The script makes no network calls. The page it builds loads two fonts from Google Fonts; nothing about your skills is sent.
+It writes only to its data folder (`~/.claude/skill-map/` when installed as a plugin, or `skill-map/` inside `$CLAUDE_CONFIG_DIR` if you set one, otherwise the script's own folder), plus the optional note path you set. Neither the script nor the page makes any network calls.
 
 ## How use is counted
 
-Each time Claude uses a skill, the session log records the call with an ID. The script counts each ID once (logs repeat the same call). A `/command` you typed at the start of a message counts once per session, because the logs repeat typed commands too. Logs can be many gigabytes, so it reads them in chunks and caches the result per file. On my machine the first run read about 15 GB in a minute or two. Later runs took about 2 seconds.
+Each time Claude uses a skill, the session log records the call with an ID. The script counts each ID once (logs repeat the same call). A `/command` you typed at the start of a message counts once per session, because the logs repeat typed commands too. Logs can be many gigabytes, so it reads them in chunks and caches the result per file. On my machine the first run read about 15 GB in a few minutes. Later runs took about 2 seconds.
 
 Known gaps: Claude Code's built-in skills aren't files on disk, so they aren't listed. A skill Claude reads without calling it by name isn't counted.
 
 ## Settings
 
-Copy `config.example.json` to `config.json` to:
+Copy `skills/skill-map/config.example.json` to `config.json` in the data folder to:
 
 - set your own everyday picks (`"picks": [["When you want to...", "skill-name"], ...]`)
 - also write the map as a Markdown note, for example into an Obsidian vault (`"notePath"`)
 
-For a weekly suggestion, write `try-this-week.json`:
+For a weekly suggestion, write `try-this-week.json` in the same folder:
 
 ```json
 { "invoke": "claude-seo:seo-audit", "why": "One plain sentence on why it helps right now.", "say": "Run a full SEO audit of example.com" }
