@@ -1,7 +1,6 @@
 {
   "notePath": "C:/Users/you/Documents/Obsidian Vault/Skill Map.md",
   "titleColor": "light-dark(#0047ab, #5b8def)",
-  "theme": "sandlot",
   "picks": [
     ["Plan a new feature before building", "superpowers:brainstorming"],
     ["Fix a stubborn bug", "superpowers:systematic-debugging"],

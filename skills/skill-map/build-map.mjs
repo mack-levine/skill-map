@@ -16,7 +16,7 @@ const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catc
 const isDir = p => { try { return statSync(p).isDirectory(); } catch { return false; } };
 
 // Optional personal settings (config.json in the data folder: beside this script, or ~/.claude/skill-map for a plugin install):
-// { "picks": [["When you want to...", "skill-invoke-name"], ...], "notePath": "C:/path/to/Skill Map.md", "titleColor": "light-dark(#0047ab, #5b8def)", "theme": "sandlot" }
+// { "picks": [["When you want to...", "skill-invoke-name"], ...], "notePath": "C:/path/to/Skill Map.md", "titleColor": "light-dark(#0047ab, #5b8def)", "theme": "plain" }
 const CONFIG = readJson(join(DATA, 'config.json')) || {};
 // Optional weekly suggestion (try-this-week.json): { "invoke": "...", "why": "...", "say": "..." }
 const TRY = readJson(join(DATA, 'try-this-week.json'));

@@ -88,7 +88,7 @@ code{font:14px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.aisle{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.6em;font-size:14px}.row{grid-template-columns:minmax(0,1fr)}.pack{padding-top:0}}
-/* Optional "sandlot" theme (config.json "theme": "sandlot"): a 90s backyard ball-game look. Sky up top, infield dirt
+/* Default "sandlot" theme (config.json "theme": "plain" turns it off): a 90s backyard ball-game look. Sky up top, infield dirt
    below, cream trading-card boxes with thick even borders, chunky outlined type. Still no shadows, no outside fonts. */
 :root.theme-sandlot{color-scheme:light;--font:"Trebuchet MS",Verdana,sans-serif;--bg:#e8c690;--ink:#1b2a4a;--card:#fffaf0;--line:#b88f55;--soft:#4d4a3f;
 --acc:#ffd23f;--acc-ink:#1b2a4a;--tint:#fff1b8;--edge:#1b2a4a;--focus:#d7263d;--bar:repeating-linear-gradient(90deg,#3f9b3f 0 12px,#58b858 12px 24px);--trk:#f3e2c0}
@@ -186,7 +186,7 @@ code{font:14px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 {
 const INLINE = /*__DATA__*/null;
 const boot = DATA => {
-if (DATA.theme === 'sandlot') document.documentElement.classList.add('theme-sandlot');
+if (DATA.theme !== 'plain') document.documentElement.classList.add('theme-sandlot'); // sandlot is the default look
 if (DATA.titleColor) { document.documentElement.style.setProperty('--title', DATA.titleColor); document.documentElement.classList.add('title-color'); }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);

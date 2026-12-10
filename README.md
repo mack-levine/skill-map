@@ -64,7 +64,7 @@ Copy `skills/skill-map/config.example.json` to `config.json` in the data folder 
 - set your own everyday picks (`"picks": [["When you want to...", "skill-name"], ...]`)
 - also write the map as a Markdown note, for example into an Obsidian vault (`"notePath"`)
 - color the page title (`"titleColor"`): any CSS color, or `light-dark(#0047ab, #5b8def)` for one color per theme
-- switch to a 90s backyard ballgame look (`"theme": "sandlot"`): sky and infield dirt, grass bars, scoreboard counts, chunky buttons
+- switch off the 90s backyard ballgame look for a plain one (`"theme": "plain"`)
 
 For a weekly suggestion, write `try-this-week.json` in the same folder:
 
